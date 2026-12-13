@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Корзина - SemenA.ru">
+  <title>Корзина — SemenA.ru</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">SemenA.ru</a>
+      
+      <button class="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заказ</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="cart.html" aria-current="page">Корзина (<span id="cart-count">0</span>)</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current" aria-current="page"> / Корзина</span>
+    </nav>
+
+    <section class="section">
+      <h1>Ваша корзина</h1>
+      
+      <!-- Контейнер для товаров -->
+      <div id="cart-container" style="margin-bottom: 20px;">
+        <!-- Товары будут рендериться здесь -->
+      </div>
+
+      <!-- Блок итогов -->
+      <div id="cart-summary" style="display: none; padding: 20px; background: var(--color-surface); border-radius: var(--radius-md);">
+        <h2 style="margin-top: 0;">Итого</h2>
+        <p style="font-size: 1.2rem; font-weight: bold;">Общая стоимость: <span id="cart-total-price">0</span> руб.</p>
+        <div style="display: flex; gap: 10px; margin-top: 15px;">
+          <button class="button button--secondary" id="clear-cart-btn" type="button">Очистить корзину</button>
+          <a href="order.html" class="button button--primary">Перейти к оформлению</a>
+        </div>
+      </div>
+
+      <!-- Пустое состояние -->
+      <div id="empty-cart-message" style="text-align: center; padding: 40px; font-size: 1.2rem; color: var(--color-muted); background: var(--color-surface); border-radius: var(--radius-md);">
+        Ваша корзина пока пуста. <br><br>
+        <a href="catalog.html" class="button">Перейти в каталог</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 SemenA.ru. Все права защищены.</p>
+    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+  </footer>
+
+  <a href="#top" class="button button--up" title="Наверх">
+    <span aria-hidden="true">↑</span> Наверх
+  </a>
+</body>
+</html>

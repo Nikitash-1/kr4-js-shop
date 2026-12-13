@@ -9,29 +9,36 @@
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
   <script src="js/validation.js" defer></script>
+  <style>
+    .hero { color: #ffffff !important; }
+    .hero__title { color: #ffffff !important; }
+    .hero p { color: #ffffff !important; }
+    @media (min-width: 900px) {
+      .hero { grid-template-columns: 1fr 1fr !important; align-items: center; }
+    }
+    .product-card__actions { display: flex; gap: 10px; margin-top: auto; width: 100%; }
+    .add-to-cart-btn { background-color: #ff8c00 !important; color: white !important; flex: 1; padding: 10px 5px; font-size: 14px; }
+    .product-card__button { flex: 1; padding: 10px 5px; font-size: 14px; }
+  </style>
 </head>
-
 <body id="top">
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
-
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">SemenA.ru</a>
-      
       <button class="burger" aria-label="Открыть меню" aria-expanded="false">
         <span class="burger__line"></span>
         <span class="burger__line"></span>
         <span class="burger__line"></span>
       </button>
-
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
-          </li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заказ</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
@@ -72,7 +79,10 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Свекла жёлтая</a></h3>
           <p class="product-card__description">Свекла жёлтая.</p>
           <p class="product-card__price">Цена: 1000 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Свекла жёлтая" aria-label="Заказать: Свекла жёлтая">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="1">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Свекла жёлтая">Заказать</button>
+          </div>
         </article>
         <!-- 2 -->
         <article class="product-card">
@@ -80,7 +90,10 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Свекла цилиндр</a></h3>
           <p class="product-card__description">Свекла цилиндр.</p>
           <p class="product-card__price">Цена: 1500 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Свекла цилиндр" aria-label="Заказать: Свекла цилиндр">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="2">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Свекла цилиндр">Заказать</button>
+          </div>
         </article>
         <!-- 3 -->
         <article class="product-card">
@@ -88,7 +101,10 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Свекла ванильная</a></h3>
           <p class="product-card__description">Свекла ванильная.</p>
           <p class="product-card__price">Цена: 2000 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Свекла ванильная" aria-label="Заказать: Свекла ванильная">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="3">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Свекла ванильная">Заказать</button>
+          </div>
         </article>
         <!-- 4 -->
         <article class="product-card">
@@ -96,7 +112,10 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Кохин Нефрит</a></h3>
           <p class="product-card__description">Кохин Нефрит.</p>
           <p class="product-card__price">Цена: 2500 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Кохин Нефрит" aria-label="Заказать: Кохин Нефрит">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="4">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Кохин Нефрит">Заказать</button>
+          </div>
         </article>
         <!-- 5 -->
         <article class="product-card">
@@ -104,7 +123,10 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Эшшольция Мираж</a></h3>
           <p class="product-card__description">Эшшольция Мираж.</p>
           <p class="product-card__price">Цена: 3000 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Эшшольция Мираж" aria-label="Заказать: Эшшольция Мираж">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="5">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Эшшольция Мираж">Заказать</button>
+          </div>
         </article>
         <!-- 6 -->
         <article class="product-card">
@@ -112,16 +134,21 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Дайкон Алмаз</a></h3>
           <p class="product-card__description">Дайкон Алмаз.</p>
           <p class="product-card__price">Цена: 3500 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Дайкон Алмаз" aria-label="Заказать: Дайкон Алмаз">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="6">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Дайкон Алмаз">Заказать</button>
+          </div>
         </article>
-        
         <!-- 7 -->
         <article class="product-card">
           <img class="product-card__image" src="images/seed7.jpg" alt="Перец сладкий Пилот F1 — семена" width="640" height="480" loading="lazy">
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Перец сладкий Пилот F1</a></h3>
           <p class="product-card__description">Крупный сладкий перец.</p>
           <p class="product-card__price">Цена: 250 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Перец сладкий Пилот F1" aria-label="Заказать: Перец сладкий Пилот F1">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="7">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Перец сладкий Пилот F1">Заказать</button>
+          </div>
         </article>
         <!-- 8 -->
         <article class="product-card">
@@ -129,7 +156,10 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Томат Джек Пот F1</a></h3>
           <p class="product-card__description">Детерминантный томат.</p>
           <p class="product-card__price">Цена: 300 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Томат Джек Пот F1" aria-label="Заказать: Томат Джек Пот F1">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="8">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Томат Джек Пот F1">Заказать</button>
+          </div>
         </article>
         <!-- 9 -->
         <article class="product-card">
@@ -137,7 +167,10 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Томат черри Краски F1</a></h3>
           <p class="product-card__description">Индетерминантный томат черри.</p>
           <p class="product-card__price">Цена: 350 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Томат черри Краски F1" aria-label="Заказать: Томат черри Краски F1">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="9">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Томат черри Краски F1">Заказать</button>
+          </div>
         </article>
         <!-- 10 -->
         <article class="product-card">
@@ -145,7 +178,10 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Капуста Долорес F1</a></h3>
           <p class="product-card__description">Брюссельская капуста.</p>
           <p class="product-card__price">Цена: 220 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Брюссельская капуста Долорес F1" aria-label="Заказать: Брюссельская капуста Долорес F1">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="10">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Брюссельская капуста Долорес F1">Заказать</button>
+          </div>
         </article>
         <!-- 11 -->
         <article class="product-card">
@@ -153,7 +189,10 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Петуния Шок Вэйв Ред</a></h3>
           <p class="product-card__description">Петуния F1 многоцветковая каскадная.</p>
           <p class="product-card__price">Цена: 400 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Петуния Шок Вэйв Ред" aria-label="Заказать: Петуния Шок Вэйв Ред">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="11">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Петуния Шок Вэйв Ред">Заказать</button>
+          </div>
         </article>
         <!-- 12 -->
         <article class="product-card">
@@ -161,7 +200,10 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Петуния Изи Вэйв Роуз Фьюжн</a></h3>
           <p class="product-card__description">Петуния F1 каскадно-ампельная.</p>
           <p class="product-card__price">Цена: 450 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Петуния Изи Вэйв Роуз Фьюжн" aria-label="Заказать: Петуния Изи Вэйв Роуз Фьюжн">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="12">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Петуния Изи Вэйв Роуз Фьюжн">Заказать</button>
+          </div>
         </article>
         <!-- 13 -->
         <article class="product-card">
@@ -169,7 +211,10 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Баклажан Космос F1</a></h3>
           <p class="product-card__description">Крупноплодный баклажан.</p>
           <p class="product-card__price">Цена: 150 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Баклажан Космос F1" aria-label="Заказать: Баклажан Космос F1">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="13">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Баклажан Космос F1">Заказать</button>
+          </div>
         </article>
         <!-- 14 -->
         <article class="product-card">
@@ -177,7 +222,10 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Лук порей Победитель</a></h3>
           <p class="product-card__description">Высокоурожайный лук порей.</p>
           <p class="product-card__price">Цена: 200 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Лук порей Победитель" aria-label="Заказать: Лук порей Победитель">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="14">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Лук порей Победитель">Заказать</button>
+          </div>
         </article>
         <!-- 15 -->
         <article class="product-card">
@@ -185,15 +233,13 @@
           <h3 class="product-card__title"><a class="product-card__link" href="product.html">Баклажан Катана F1</a></h3>
           <p class="product-card__description">Длинноплодный баклажан.</p>
           <p class="product-card__price">Цена: 180 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Баклажан Катана F1" aria-label="Заказать: Баклажан Катана F1">Заказать</button>
+          <div class="product-card__actions">
+            <button class="button add-to-cart-btn" type="button" data-id="15">В корзину</button>
+            <button class="button product-card__button" type="button" data-product="Баклажан Катана F1">Заказать</button>
+          </div>
         </article>
       </div>
     </section>
-
-    <aside class="aside-info">
-      <h2>Информация для покупателей</h2>
-      <p>На следующих практических занятиях этот проект будет расширяться: появятся формы, модальное окно, дополнительные страницы, Flex/Grid, БЭМ-структура и адаптивная версия сайта.</p>
-    </aside>
   </main>
 
   <footer id="contacts">

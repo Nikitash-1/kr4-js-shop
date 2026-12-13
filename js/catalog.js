@@ -8,40 +8,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const foundCountElement = document.getElementById('found-count');
   const emptyStateElement = document.getElementById('empty-state');
 
-  // Если мы не на странице каталога, прекращаем выполнение
   if (!productsContainer) return; 
 
-  // Состояние интерфейса (по методичке)
   const catalogState = {
     query: '',
     category: 'all',
     sort: 'default'
   };
 
-  // Функция рендера карточек
   function renderProducts(productsToRender) {
-    // Очищаем контейнер (безопасный способ удаления всех дочерних элементов)
     while (productsContainer.firstChild) {
       productsContainer.removeChild(productsContainer.firstChild);
     }
 
-    // Обновляем счетчик найденных товаров
     if (foundCountElement) {
       foundCountElement.textContent = `Найдено товаров: ${productsToRender.length}`;
     }
 
-    // Показываем или скрываем сообщение о пустом результате
     if (emptyStateElement) {
       emptyStateElement.style.display = productsToRender.length === 0 ? 'block' : 'none';
     }
 
-    // Генерация карточек
     productsToRender.forEach(product => {
       const card = document.createElement('article');
       card.className = 'product-card';
-      card.dataset.category = product.category;
-      card.dataset.price = product.price;
-
+      
       // Картинка
       const img = document.createElement('img');
       img.className = 'product-card__image';
@@ -56,7 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const link = document.createElement('a');
       link.className = 'product-card__link';
       link.href = 'product.html';
-      // БЕЗОПАСНЫЙ ВЫВОД
       link.textContent = product.title; 
       title.appendChild(link);
       card.appendChild(title);
@@ -64,8 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Описание
       const desc = document.createElement('p');
       desc.className = 'product-card__description';
-      // БЕЗОПАСНЫЙ ВЫВОД
-      desc.textContent = `Рейтинг: ${product.rating} ⭐.`; 
+      desc.textContent = `Рейтинг: ${product.rating} ⭐.`;
       card.appendChild(desc);
 
       // Цена
@@ -74,16 +63,38 @@ document.addEventListener('DOMContentLoaded', () => {
       price.textContent = `Цена: ${product.price} руб.`;
       card.appendChild(price);
 
+      // Контейнер для кнопок (В РЯД)
+      const btnContainer = document.createElement('div');
+      btnContainer.className = 'product-card__actions';
+      btnContainer.style.display = 'flex';
+      btnContainer.style.flexDirection = 'row'; // Изменено на ROW
+      btnContainer.style.gap = '10px';
+      btnContainer.style.marginTop = 'auto';
+      btnContainer.style.width = '100%';
+
+      // Кнопка "В корзину" (ОРАНЖЕВАЯ)
+      const btnCart = document.createElement('button');
+      btnCart.className = 'button add-to-cart-btn';
+      btnCart.type = 'button';
+      btnCart.dataset.id = product.id;
+      btnCart.textContent = 'В корзину';
+      btnCart.style.backgroundColor = '#ff8c00'; // Оранжевый цвет
+      btnCart.style.color = 'white';
+      btnCart.style.flex = '1'; // Одинаковый размер
+      btnCart.style.padding = '10px 5px';
+      btnCart.style.fontSize = '14px';
+
       // Кнопка "Заказать"
-      const btn = document.createElement('button');
-      btn.className = 'button product-card__button';
-      btn.type = 'button';
-      btn.dataset.product = product.title;
-      btn.setAttribute('aria-label', `Заказать: ${product.title}`);
-      btn.textContent = 'Заказать';
+      const btnOrder = document.createElement('button');
+      btnOrder.className = 'button product-card__button';
+      btnOrder.type = 'button';
+      btnOrder.dataset.product = product.title;
+      btnOrder.textContent = 'Заказать';
+      btnOrder.style.flex = '1'; // Одинаковый размер
+      btnOrder.style.padding = '10px 5px';
+      btnOrder.style.fontSize = '14px';
       
-      // Обработчик для открытия модалки заказа
-      btn.addEventListener('click', () => {
+      btnOrder.addEventListener('click', () => {
         const dialog = document.getElementById('order-dialog');
         const input = document.getElementById('selected-product');
         if (dialog && input) {
@@ -92,27 +103,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      card.appendChild(btn);
+      btnContainer.appendChild(btnCart);
+      btnContainer.appendChild(btnOrder);
+      card.appendChild(btnContainer);
+
       productsContainer.appendChild(card);
     });
   }
 
-  // Функция применения фильтров и сортировки
   function applyFilters() {
     let filtered = [...products];
 
-    // 1. Поиск по названию
     if (catalogState.query) {
       const q = catalogState.query.toLowerCase().trim();
       filtered = filtered.filter(p => p.title.toLowerCase().includes(q));
     }
 
-    // 2. Фильтрация по категории
     if (catalogState.category !== 'all') {
       filtered = filtered.filter(p => p.category === catalogState.category);
     }
 
-    // 3. Сортировка
     if (catalogState.sort === 'price-asc') {
       filtered.sort((a, b) => a.price - b.price);
     } else if (catalogState.sort === 'price-desc') {
@@ -124,28 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
     renderProducts(filtered);
   }
 
-  // Слушатели событий для элементов управления
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      catalogState.query = e.target.value;
-      applyFilters();
-    });
-  }
+  if (searchInput) searchInput.addEventListener('input', (e) => { catalogState.query = e.target.value; applyFilters(); });
+  if (categorySelect) categorySelect.addEventListener('change', (e) => { catalogState.category = e.target.value; applyFilters(); });
+  if (sortSelect) sortSelect.addEventListener('change', (e) => { catalogState.sort = e.target.value; applyFilters(); });
 
-  if (categorySelect) {
-    categorySelect.addEventListener('change', (e) => {
-      catalogState.category = e.target.value;
-      applyFilters();
-    });
-  }
-
-  if (sortSelect) {
-    sortSelect.addEventListener('change', (e) => {
-      catalogState.sort = e.target.value;
-      applyFilters();
-    });
-  }
-
-  // Первичный рендер при загрузке страницы
   applyFilters();
 });
