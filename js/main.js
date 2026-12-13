@@ -1,4 +1,73 @@
-// --- 1. БУРГЕР-МЕНЮ ---
+// js/main.js
+
+// ==========================================
+// 1. ПОДКЛЮЧЕНИЕ КОНСОЛИ И ПРОВЕРКА
+// ==========================================
+console.log("JavaScript успешно подключён!");
+console.warn("Это предупреждение в консоли.");
+console.error("Это имитация ошибки (для проверки консоли).");
+
+// ==========================================
+// 2. ФУНКЦИИ ОБРАБОТКИ ДАННЫХ (по методичке)
+// ==========================================
+
+// Функция форматирования цены
+function formatPrice(price) {
+  return `${price} руб.`;
+}
+
+// Функция расчёта размера скидки в рублях
+function calculateDiscount(price, discountPercent) {
+  return (price * discountPercent) / 100;
+}
+
+// Функция определения статуса наличия
+function getProductStatus(isAvailable) {
+  // Используем тернарный оператор для краткости
+  return isAvailable ? "В наличии" : "Нет в наличии";
+}
+
+// Функция формирования краткого описания
+function getShortDescription(productObj) {
+  const discountValue = calculateDiscount(productObj.price, productObj.discountPercent);
+  const finalPrice = productObj.price - discountValue;
+  const status = getProductStatus(productObj.isAvailable);
+
+  return `Товар: ${productObj.title}. Цена со скидкой: ${formatPrice(finalPrice)}. Статус: ${status}.`;
+}
+
+// ==========================================
+// 3. ВЫВОД РЕЗУЛЬТАТОВ ФУНКЦИЙ В КОНСОЛЬ
+// ==========================================
+console.log("--- Результаты работы функций ---");
+console.log("Форматирование цены:", formatPrice(product.price));
+console.log("Размер скидки:", formatPrice(calculateDiscount(product.price, product.discountPercent)));
+console.log("Статус товара:", getProductStatus(product.isAvailable));
+console.log("Краткое описание:", getShortDescription(product));
+
+// Проверка логических операторов (цена > 0 И товар в наличии)
+const canBuy = product.price > 0 && product.isAvailable;
+console.log("Можно ли купить товар:", canBuy);
+
+// ==========================================
+// 4. БЕЗОПАСНЫЙ ВЫВОД НА СТРАНИЦУ
+// ==========================================
+const messageElement = document.querySelector('.js-message');
+
+if (messageElement) {
+  // БЕЗОПАСНЫЙ СПОСОБ: textContent вставляет данные как обычный текст.
+  // Теги <img> или <script> не выполнятся, они будут показаны как текст.
+  messageElement.textContent = `Сообщение от JS: ${userInput}`;
+  
+  // Если раскомментировать код ниже, сработает XSS-атака (появится alert):
+  // messageElement.innerHTML = `Сообщение от JS: ${userInput}`;
+}
+
+// ==========================================
+// 5. РАНЕЕ НАПИСАННЫЙ КОД (Бургер, Модалка, Валидация)
+// ==========================================
+
+// --- Бургер-меню ---
 const burgerBtn = document.querySelector('.burger');
 const siteNav = document.querySelector('.site-nav');
 
@@ -10,19 +79,19 @@ if (burgerBtn && siteNav) {
   });
 }
 
-// --- 2. ФИКС ФИЛЬТРА ПРИ РЕСАЙЗЕ (чтобы не исчезал на десктопе) ---
+// --- Фикс фильтра при ресайзе ---
 const filterWrapper = document.querySelector('.filter-wrapper');
 if (filterWrapper) {
   const checkFilterWidth = () => {
     if (window.innerWidth >= 1024) {
-      filterWrapper.setAttribute('open', ''); // Принудительно открываем на десктопе
+      filterWrapper.setAttribute('open', '');
     }
   };
   window.addEventListener('resize', checkFilterWidth);
-  checkFilterWidth(); // Проверяем при загрузке
+  checkFilterWidth();
 }
 
-// --- 3. МОДАЛЬНОЕ ОКНО ЗАКАЗА ---
+// --- Модальное окно заказа ---
 const orderDialog = document.getElementById('order-dialog');
 const orderButtons = document.querySelectorAll('.product-card__button');
 const closeDialogButton = document.getElementById('close-order-dialog');
@@ -61,14 +130,13 @@ if (orderDialog) {
   orderDialog.addEventListener('close', restoreFocus);
 }
 
-// --- 4. ОТПРАВКА ФОРМЫ ---
+// --- Отправка формы ---
 const orderForm = document.getElementById('order-form');
 const successMessage = document.getElementById('success-message');
 
 if (orderForm) {
   orderForm.addEventListener('submit', (event) => {
     event.preventDefault();
-
     const formElements = Array.from(orderForm.elements);
 
     formElements.forEach((element) => {
@@ -93,7 +161,6 @@ if (orderForm) {
     }
 
     orderForm.reset();
-
     if (orderDialog) {
       orderDialog.close();
     }
