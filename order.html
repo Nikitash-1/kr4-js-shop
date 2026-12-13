@@ -7,7 +7,9 @@
   <title>Оформление заказа — SemenA.ru</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/validation.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -26,7 +28,6 @@
         <ul class="site-nav__list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <!-- Активная страница Заказ -->
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="order.html" aria-current="page">Заказ</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
@@ -39,7 +40,7 @@
       <h1>Оформление заказа</h1>
       <p>Заполните форму ниже, и мы свяжемся с вами для подтверждения заказа.</p>
 
-      <form class="order-form" action="#" method="post">
+      <form class="order-form" action="#" method="post" novalidate>
         <div class="order-form__field">
           <label class="order-form__label" for="order-name-page">Имя</label>
           <input class="order-form__input" id="order-name-page" name="name" type="text" required>
