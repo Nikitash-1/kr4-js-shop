@@ -16,6 +16,7 @@
   --color-success: #0f6b18;
   --color-success-bg: #eefaf0;
   --color-white: #ffffff;
+  --color-orange: #ff8c00; /* Для кнопки корзины */
 
   /* --- Цвета теней и прозрачности --- */
   --color-shadow-light: rgba(0, 0, 0, 0.2);
@@ -28,7 +29,7 @@
   --font-size-base: 16px;
   --font-size-sm: 14px;
   --font-size-xs: 12px;
-  --font-size-logo: 32px; /* Уменьшил логотип, чтобы шапка была аккуратнее */
+  --font-size-logo: 32px;
   --font-size-h1: 32px;
   --font-weight-normal: 400;
   --font-weight-bold: 700;
@@ -43,8 +44,7 @@
 
   /* --- Размеры --- */
   --size-full: 100%;
-  --size-container-width: 1400px; /* Увеличил контейнер под 5 колонок */
-  --size-filter-width: 260px;
+  --size-container-width: 1400px;
 
   /* Позиционирование элементов */
   --pos-badge-top: 10px;
@@ -58,7 +58,7 @@
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  /* --- Рамки и контуры (Borders & Outlines) --- */
+  /* --- Рамки и контуры --- */
   --border-width-thin: 1px;
   --border-width-medium: 2px;
   --border-width-thick: 4px;
@@ -66,23 +66,14 @@
   --outline-offset-sm: 3px;
   --outline-offset-md: 4px;
 
-  /* --- Сетки (Grid) --- */
-  --grid-columns-products: repeat(3, 1fr);
-  --grid-columns-catalog: var(--size-filter-width) 1fr;
-  --grid-columns-product-page: 1fr 1fr;
-
-  /* --- Тени (Shadows) --- */
+  /* --- Тени --- */
   --shadow-dialog: 0 4px 15px var(--color-shadow-light);
   --shadow-btn-up: 0 4px 10px var(--color-shadow-medium);
 
   /* --- Z-Index --- */
   --z-index-badge: 10;
   --z-index-btn-up: 100;
-
-  /* --- Прозрачность (Opacity) --- */
-  --opacity-disabled: 0.6;
 }
-
 
 /* ==========================================================================
    2. БАЗОВЫЕ СТИЛИ ДОКУМЕНТА
@@ -103,82 +94,72 @@ body {
   line-height: var(--line-height);
   color: var(--color-text);
   background-color: var(--color-bg);
+  overflow-x: hidden;
 }
 
-/* Подняли контент выше к шапке */
-header {
-  padding: var(--space-md) var(--space-lg);
-}
-
-main {
-  padding: 10px var(--space-lg) var(--space-lg); 
+main, footer {
+  padding: var(--space-lg);
 }
 
 footer {
-  padding: var(--space-lg);
   background-color: var(--color-surface);
+  text-align: center;
+  margin-top: 40px;
 }
-
-:target {
-  outline: var(--border-width-medium) dashed var(--color-primary);
-  outline-offset: var(--outline-offset-md);
-}
-
 
 /* ==========================================================================
-   3. ОБЩИЕ ЭЛЕМЕНТЫ ИНТЕРФЕЙСА (a, button)
+   3. ОБЩИЕ ЭЛЕМЕНТЫ (Ссылки, кнопки)
    ========================================================================== */
 
 a {
   color: var(--color-primary);
+  text-decoration: none;
 }
 
 a:hover {
   color: var(--color-primary-dark);
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: var(--outline-width) solid var(--color-primary);
   outline-offset: var(--outline-offset-sm);
 }
 
 .button {
-  display: inline-block;
-  padding: var(--space-sm) var(--space-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
   color: var(--color-white);
   background-color: var(--color-primary);
   text-decoration: none;
   border: none;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.2s, opacity 0.2s;
 }
 
-/* ИСПРАВЛЕНИЕ: принудительно задаём белый цвет текста при наведении */
 .button:hover {
   background-color: var(--color-primary-dark);
   color: var(--color-white);
 }
 
-.button:focus-visible {
-  outline: var(--outline-width) solid var(--color-primary);
-  outline-offset: var(--outline-offset-sm);
-}
-
 .button:disabled {
-  opacity: var(--opacity-disabled);
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
-
 /* ==========================================================================
-   3.1. SKIP-LINK И ЕДИНЫЙ ФОКУС (A11y)
+   3.1. SKIP-LINK
    ========================================================================== */
-
-:focus-visible {
-  outline: var(--outline-width) solid var(--color-primary);
-  outline-offset: var(--outline-offset-sm);
-}
 
 .skip-link {
   position: absolute;
@@ -192,14 +173,12 @@ a:focus-visible {
   text-decoration: none;
 }
 
-.skip-link:focus,
-.skip-link:focus-visible {
+.skip-link:focus {
   top: 16px;
 }
 
-
 /* ==========================================================================
-   4. ШАПКА САЙТА И БУРГЕР-МЕНЮ
+   4. ШАПКА САЙТА (На всю ширину, элементы по краям)
    ========================================================================== */
 
 .site-header {
@@ -207,39 +186,23 @@ a:focus-visible {
   position: sticky;
   top: 0;
   z-index: 100;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .site-header__inner {
-  max-width: var(--size-container-width);
-  margin: var(--space-none) auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 12px 40px; /* Отступы от краев экрана */
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-between; /* Логотип влево, меню вправо */
 }
 
 .site-header__logo {
   font-size: var(--font-size-logo);
   font-weight: var(--font-weight-bold);
   color: var(--color-text);
-  text-decoration: none;
-}
-
-/* Бургер */
-.burger {
-  display: none;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 5px;
-}
-
-.burger__line {
-  display: block;
-  width: 25px;
-  height: 3px;
-  background-color: var(--color-text);
-  margin: 4px 0;
-  transition: 0.3s;
 }
 
 /* --- Навигация --- */
@@ -256,9 +219,9 @@ a:focus-visible {
 
 .site-nav__link {
   display: inline-block;
-  padding: 4px 12px;
+  padding: 6px 12px;
   color: var(--color-primary);
-  text-decoration: none;
+  font-weight: 500;
   border-radius: var(--radius-sm);
 }
 
@@ -271,42 +234,73 @@ a:focus-visible {
   color: var(--color-white);
   background-color: var(--color-primary);
 }
+/* --- Бургер (по умолчанию скрыт) --- */
+.burger {
+  display: none; /* Скрыт на десктопе */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
 
+.burger__line {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background-color: var(--color-text);
+  margin: 5px 0;
+  border-radius: 2px;
+}
 
 /* ==========================================================================
-   5. HERO-БЛОК
+   5. HERO-БЛОК (Главная страница)
    ========================================================================== */
 
 .hero {
   max-width: var(--size-container-width);
   margin: 0 auto var(--space-xl);
-  padding: var(--space-lg);
+  padding: var(--space-xl) var(--space-lg);
   background-color: var(--color-surface-accent);
   border-radius: var(--radius-lg);
-  color: var(--color-white);
+  color: var(--color-white) !important; /* Принудительно белый текст */
+  display: grid;
+  gap: 20px;
+}
+
+.hero h1, .hero p {
+  color: var(--color-white) !important;
 }
 
 .hero__title {
-  margin-top: 0;
+  margin: 0;
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.1;
 }
 
+.hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+}
 
 /* ==========================================================================
-   6. СЕКЦИИ
+   6. СЕКЦИИ И КАТАЛОГ
    ========================================================================== */
 
 .section {
   max-width: var(--size-container-width);
-  margin: var(--space-none) auto var(--space-xl);
+  margin: 0 auto var(--space-xl);
 }
 
 .section h2 {
-  margin-top: var(--space-none);
+  margin-top: 0;
 }
 
-
 /* ==========================================================================
-   7. СЕТКА ТОВАРОВ И КАРТОЧКА
+   7. КАРТОЧКА ТОВАРА
    ========================================================================== */
 
 .products-grid {
@@ -319,9 +313,8 @@ a:focus-visible {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
   padding: var(--space-md);
-  border: var(--border-width-medium) solid var(--color-border);
+  border: 2px solid var(--color-border);
   border-radius: var(--radius-md);
   background-color: var(--color-bg);
   min-width: 0;
@@ -331,15 +324,11 @@ a:focus-visible {
   border-color: var(--color-primary);
 }
 
-.product-card h3 {
-  margin-top: var(--space-none);
-}
-
 .product-card__badge {
   position: absolute;
   top: var(--pos-badge-top);
   right: var(--pos-badge-right);
-  padding: var(--space-xs) var(--space-sm);
+  padding: 4px 8px;
   color: var(--color-white);
   background-color: var(--color-danger);
   border-radius: var(--radius-sm);
@@ -350,24 +339,23 @@ a:focus-visible {
 
 .product-card__image {
   display: block;
-  width: var(--size-full);
+  width: 100%;
   height: auto;
-  max-height: 240px;
+  max-height: 220px;
   object-fit: contain;
-  object-position: center;
   background-color: var(--color-surface);
   border-radius: var(--radius-sm);
+  margin-bottom: 12px;
 }
 
 .product-card__title {
-  margin: var(--space-none);
+  margin: 0 0 8px;
+  font-size: 1.1rem;
   color: var(--color-text);
-  overflow-wrap: anywhere;
 }
 
 .product-card__link {
   color: inherit;
-  text-decoration: none;
 }
 
 .product-card__link:hover {
@@ -376,21 +364,42 @@ a:focus-visible {
 }
 
 .product-card__description {
-  margin: var(--space-none);
+  margin: 0 0 8px;
   color: var(--color-muted);
-  overflow-wrap: anywhere;
+  font-size: var(--font-size-sm);
 }
 
 .product-card__price {
-  margin: var(--space-none);
+  margin: 0 0 16px;
   font-weight: var(--font-weight-bold);
+  font-size: 1.1rem;
 }
 
-.product-card__button {
-  margin-top: auto;
-  align-self: flex-start;
+/* Блок с кнопками в карточке */
+.product-card__actions {
+  display: flex;
+  flex-direction: row; /* Кнопки в ряд */
+  gap: 8px;
+  margin-top: auto; /* Прижимает к низу карточки */
+  width: 100%;
 }
 
+.product-card__actions .button {
+  flex: 1; /* Одинаковый размер */
+  padding: 10px 4px; /* Уменьшены отступы, чтобы текст влезал */
+  font-size: 13px;
+  white-space: nowrap; /* Запрет переноса текста кнопки */
+}
+
+/* Кнопка "В корзину" (оранжевая) */
+.add-to-cart-btn {
+  background-color: var(--color-orange) !important;
+  color: var(--color-white) !important;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #e67e00 !important;
+}
 
 /* ==========================================================================
    8. ХЛЕБНЫЕ КРОШКИ
@@ -407,58 +416,41 @@ a:focus-visible {
   color: var(--color-primary);
 }
 
-
 /* ==========================================================================
-   9. КАТАЛОГ И ФИЛЬТР
+   9. ЛЕВЫЙ ФИЛЬТР
    ========================================================================== */
 
-.catalog-layout {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-/* Форма фильтров */
-.filters-form {
-  display: grid;
-  gap: var(--space-md);
+.catalog-filters {
+  padding: 20px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
 }
 
 .filters-form fieldset {
-  margin: var(--space-none);
-  padding: var(--space-md);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border: none;
+  padding: 0;
+  margin: 0 0 20px 0;
 }
 
 .filters-form legend {
   font-weight: var(--font-weight-bold);
+  margin-bottom: 8px;
 }
 
 .filters-form label {
   display: block;
-  margin-bottom: var(--space-xs);
+  margin-bottom: 8px;
   cursor: pointer;
 }
 
-.filters-form input[type="number"] {
-  width: var(--size-full);
-  padding: var(--space-sm) var(--padding-form-input);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-sm);
-  font: inherit;
-}
-
-/* Выпадающий фильтр (details/summary) */
 .filter-wrapper {
   width: 100%;
 }
 
 .filter-summary {
   display: block;
-  padding: var(--space-md);
+  padding: 15px;
   background-color: var(--color-surface);
-  border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-md);
   font-size: 1.2rem;
   font-weight: bold;
@@ -475,54 +467,64 @@ a:focus-visible {
   content: "▼";
   float: right;
   font-size: 0.8rem;
-  transition: transform 0.2s;
 }
-
-.filter-wrapper[open] .filter-summary::after {
-  transform: rotate(180deg);
-}
-
 
 /* ==========================================================================
-   10. МОДАЛЬНОЕ ОКНО И ФОРМА
+   10. МОДАЛЬНОЕ ОКНО И ФОРМЫ
    ========================================================================== */
 
 .order-dialog {
   padding: var(--space-xl);
-  border: var(--border-width-medium) solid var(--color-primary);
+  border: 2px solid var(--color-primary);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-dialog);
+  width: min(100% - 32px, 500px);
 }
 
 .order-dialog::backdrop {
   background-color: var(--color-overlay);
 }
 
+.order-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  color: var(--color-text);
+}
+
 .order-form__field {
-  margin-bottom: var(--space-md);
+  display: flex;
+  flex-direction: column;
 }
 
 .order-form__label {
   display: block;
-  margin-bottom: var(--space-xs);
+  margin-bottom: 5px;
+  font-weight: 500;
 }
 
 .order-form__input,
 .order-form__select,
 .order-form__textarea {
-  width: var(--size-full);
-  padding: var(--padding-form-input);
-  border: var(--border-width-thin) solid var(--color-border);
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   font: inherit;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.order-form__textarea {
+  min-height: 100px;
+  resize: vertical;
 }
 
 .order-form__actions {
   display: flex;
-  gap: var(--space-md);
-  margin-top: var(--space-lg);
+  gap: 10px;
+  margin-top: 10px;
 }
-
 
 /* ==========================================================================
    11. СТРАНИЦА ТОВАРА И ТАБЛИЦА
@@ -530,7 +532,7 @@ a:focus-visible {
 
 .product-page__layout {
   display: grid;
-  grid-template-columns: var(--grid-columns-product-page);
+  grid-template-columns: 1fr;
   gap: var(--space-xl);
   margin-top: var(--space-lg);
 }
@@ -538,45 +540,39 @@ a:focus-visible {
 .product-page__img {
   width: 100%;
   height: auto;
-  object-fit: contain;
   border-radius: var(--radius-md);
-  border: var(--border-width-medium) solid var(--color-border);
+  border: 2px solid var(--color-border);
 }
 
 .product-page__price {
   font-size: var(--font-size-h1);
-  font-weight: var(--font-weight-bold);
+  font-weight: bold;
   color: var(--color-primary-dark);
-  margin-top: var(--space-none);
 }
 
 .product-table {
-  width: var(--size-full);
+  width: 100%;
   border-collapse: collapse;
   margin-top: var(--space-lg);
-  margin-bottom: var(--space-lg);
-  background-color: var(--color-bg);
 }
 
 .product-table caption {
   text-align: left;
-  font-size: var(--font-size-h1);
-  font-weight: var(--font-weight-bold);
-  margin-bottom: var(--space-sm);
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
 }
 
 .product-table th,
 .product-table td {
-  border: var(--border-width-thin) solid var(--color-border);
-  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  padding: 10px;
   text-align: left;
 }
 
 .product-table th {
   background-color: var(--color-surface);
-  font-weight: var(--font-weight-bold);
 }
-
 
 /* ==========================================================================
    12. УТИЛИТЫ
@@ -588,7 +584,7 @@ a:focus-visible {
   padding: var(--space-md);
   color: var(--color-success);
   background-color: var(--color-success-bg);
-  border: var(--border-width-thin) solid var(--color-success);
+  border: 1px solid var(--color-success);
   border-radius: var(--radius-sm);
   text-align: center;
 }

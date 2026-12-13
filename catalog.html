@@ -7,13 +7,18 @@
   <title>Каталог товаров — SemenA.ru</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  
+  <!-- Подключение скриптов -->
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/cart.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
-  <header class="site-header">
+    <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">SemenA.ru</a>
       
@@ -28,6 +33,7 @@
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заказ</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
@@ -35,181 +41,67 @@
   </header>
 
   <main id="main">
-    <!-- Блок вывода сообщения  -->
-    <p class="js-message" aria-live="polite" style="padding: 10px 16px; background: #eefaf0; border: 1px solid #0f6b18; border-radius: 6px; margin: 10px auto; max-width: 1400px; width: min(100% - 32px, 1400px);"></p>
-
-    <!-- НОВЫЙ БЛОК: Вывод статистики  -->
-    <div class="section" style="margin-bottom: 0; width: min(100% - 32px, 1400px); margin-inline: auto;">
-      <p id="js-stats-output" style="padding: 15px; background: #f3f4f6; border-left: 4px solid #1d6c34; font-weight: bold;"></p>
-    </div>
-
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <span class="breadcrumbs__current" aria-current="page"> / Каталог</span>
     </nav>
 
-    <section class="section" style="margin-bottom: 0;">
-      <h1 style="margin-bottom: 10px;">Каталог товаров</h1>
-    </section>
-
     <div class="catalog-layout">
       <!-- ЛЕВЫЙ ФИЛЬТР -->
       <aside class="catalog-filters">
         <details class="filter-wrapper" open>
-          <summary class="filter-summary">Фильтры</summary>
+          <summary class="filter-summary">Фильтры и поиск</summary>
           
-          <form class="filters-form" action="#" method="get">
+          <form class="filters-form" action="#" method="get" onsubmit="return false;">
+            <div style="margin-bottom: 20px;">
+              <label for="catalog-search" style="font-weight: bold; display: block; margin-bottom: 5px;">Поиск по названию</label>
+              <input type="text" id="catalog-search" placeholder="Например, Петуния..." style="width: 100%; padding: 10px; border: 1px solid var(--color-border); border-radius: 6px;">
+            </div>
+
             <fieldset>
               <legend>Категория</legend>
-              <label><input type="checkbox" name="category" value="veg"> Овощи</label>
-              <label><input type="checkbox" name="category" value="flowers"> Цветы</label>
-              <label><input type="checkbox" name="category" value="berries"> Ягоды, фрукты</label>
-              <label><input type="checkbox" name="category" value="greens"> Зелень, пряности</label>
-              <label><input type="checkbox" name="category" value="lawn"> Газонные травы</label>
-              <label><input type="checkbox" name="category" value="medicinal"> Лекарственные травы</label>
-              <label><input type="checkbox" name="category" value="mushrooms"> Мицелии грибов</label>
-              <label><input type="checkbox" name="category" value="sets"> Наборы семян</label>
+              <select id="category-filter" style="width: 100%; padding: 10px; border: 1px solid var(--color-border); border-radius: 6px;">
+                <option value="all">Все категории</option>
+                <option value="vegetables">Овощи</option>
+                <option value="flowers">Цветы</option>
+                <option value="berries">Ягоды, фрукты</option>
+                <option value="greens">Зелень, пряности</option>
+                <option value="lawn">Газонные травы</option>
+                <option value="medicinal">Лекарственные травы</option>
+                <option value="mushrooms">Мицелии грибов</option>
+                <option value="sets">Наборы семян</option>
+              </select>
             </fieldset>
-            
-            <fieldset>
-              <legend>Цена</legend>
-              <label for="price-from">От</label>
-              <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
-              <label for="price-to">До</label>
-              <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
+
+            <fieldset style="margin-top: 15px;">
+              <legend>Сортировка</legend>
+              <select id="sort-filter" style="width: 100%; padding: 10px; border: 1px solid var(--color-border); border-radius: 6px;">
+                <option value="default">По умолчанию</option>
+                <option value="price-asc">Сначала дешевые</option>
+                <option value="price-desc">Сначала дорогие</option>
+                <option value="name">По алфавиту</option>
+              </select>
             </fieldset>
-            
-            <button class="button" type="submit" style="width: 100%;">Применить</button>
           </form>
         </details>
       </aside>
 
-      <!-- ПРАВАЯ ЧАСТЬ С ТОВАРАМИ (Добавлены data-атрибуты!) -->
+      <!-- ПРАВАЯ ЧАСТЬ С ТОВАРАМИ -->
       <section class="catalog-products">
+        <!-- ПЕРЕНОСИМ ЗАГОЛОВОК СЮДА -->
+        <h1 style="margin-top: 0; margin-bottom: 20px;">Каталог товаров</h1>
+        
+        <p id="found-count" style="font-weight: bold; margin-bottom: 15px; font-size: 1.1rem;"></p>
+        
+        <!-- Контейнер для динамического вывода карточек -->
         <div class="products-grid" id="products-container">
-          <!-- 1 -->
-          <article class="product-card" data-category="vegetables" data-price="1000">
-            <span class="product-card__badge">Новинка</span>
-            <img class="product-card__image" src="images/seed1.jpg" alt="Свекла жёлтая" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Свекла жёлтая</a></h3>
-            <p class="product-card__description">Свекла жёлтая.</p>
-            <p class="product-card__price">Цена: 1000 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Свекла жёлтая»">Подробнее</a>
-          </article>
-          <!-- 2 -->
-          <article class="product-card" data-category="vegetables" data-price="1500">
-            <img class="product-card__image" src="images/seed2.jpg" alt="Свекла цилиндр" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Свекла цилиндр</a></h3>
-            <p class="product-card__description">Свекла цилиндр.</p>
-            <p class="product-card__price">Цена: 1500 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Свекла цилиндр»">Подробнее</a>
-          </article>
-          <!-- 3 -->
-          <article class="product-card" data-category="vegetables" data-price="2000">
-            <img class="product-card__image" src="images/seed3.jpg" alt="Свекла ванильная" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Свекла ванильная</a></h3>
-            <p class="product-card__description">Свекла ванильная.</p>
-            <p class="product-card__price">Цена: 2000 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Свекла ванильная»">Подробнее</a>
-          </article>
-          <!-- 4 -->
-          <article class="product-card" data-category="vegetables" data-price="2500">
-            <img class="product-card__image" src="images/seed4.jpg" alt="Кохин Нефрит" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Кохин Нефрит</a></h3>
-            <p class="product-card__description">Кохин Нефрит.</p>
-            <p class="product-card__price">Цена: 2500 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Кохин Нефрит»">Подробнее</a>
-          </article>
-          <!-- 5 -->
-          <article class="product-card" data-category="flowers" data-price="3000">
-            <img class="product-card__image" src="images/seed5.jpg" alt="Эшшольция Мираж" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Эшшольция Мираж</a></h3>
-            <p class="product-card__description">Эшшольция Мираж.</p>
-            <p class="product-card__price">Цена: 3000 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Эшшольция Мираж»">Подробнее</a>
-          </article>
-          <!-- 6 -->
-          <article class="product-card" data-category="vegetables" data-price="3500">
-            <img class="product-card__image" src="images/seed6.jpg" alt="Дайкон Алмаз" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Дайкон Алмаз</a></h3>
-            <p class="product-card__description">Дайкон Алмаз.</p>
-            <p class="product-card__price">Цена: 3500 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Дайкон Алмаз»">Подробнее</a>
-          </article>
-
-          <!-- 7 -->
-          <article class="product-card" data-category="vegetables" data-price="250">
-            <img class="product-card__image" src="images/seed7.jpg" alt="Перец сладкий Пилот F1" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Перец сладкий Пилот F1</a></h3>
-            <p class="product-card__description">Крупный сладкий перец.</p>
-            <p class="product-card__price">Цена: 250 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Перец сладкий Пилот F1»">Подробнее</a>
-          </article>
-          <!-- 8 -->
-          <article class="product-card" data-category="vegetables" data-price="300">
-            <img class="product-card__image" src="images/seed8.jpg" alt="Томат Джек Пот F1" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Томат Джек Пот F1</a></h3>
-            <p class="product-card__description">Детерминантный томат.</p>
-            <p class="product-card__price">Цена: 300 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Томат Джек Пот F1»">Подробнее</a>
-          </article>
-          <!-- 9 -->
-          <article class="product-card" data-category="vegetables" data-price="350">
-            <img class="product-card__image" src="images/seed9.jpg" alt="Томат черри Краски F1" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Томат черри Краски F1</a></h3>
-            <p class="product-card__description">Индетерминантный томат черри.</p>
-            <p class="product-card__price">Цена: 350 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Томат черри Краски F1»">Подробнее</a>
-          </article>
-          <!-- 10 -->
-          <article class="product-card" data-category="vegetables" data-price="220">
-            <img class="product-card__image" src="images/seed10.jpg" alt="Брюссельская капуста Долорес F1" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Капуста Долорес F1</a></h3>
-            <p class="product-card__description">Брюссельская капуста.</p>
-            <p class="product-card__price">Цена: 220 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Брюссельская капуста Долорес F1»">Подробнее</a>
-          </article>
-          <!-- 11 -->
-          <article class="product-card" data-category="flowers" data-price="400">
-            <img class="product-card__image" src="images/seed11.jpg" alt="Петуния Шок Вэйв Ред" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Петуния Шок Вэйв Ред</a></h3>
-            <p class="product-card__description">Петуния F1 многоцветковая каскадная.</p>
-            <p class="product-card__price">Цена: 400 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Петуния Шок Вэйв Ред»">Подробнее</a>
-          </article>
-          <!-- 12 -->
-          <article class="product-card" data-category="flowers" data-price="450">
-            <img class="product-card__image" src="images/seed12.jpg" alt="Петуния Изи Вэйв Роуз Фьюжн" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Петуния Изи Вэйв Роуз Фьюжн</a></h3>
-            <p class="product-card__description">Петуния F1 каскадно-ампельная.</p>
-            <p class="product-card__price">Цена: 450 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Петуния Изи Вэйв Роуз Фьюжн»">Подробнее</a>
-          </article>
-          <!-- 13 -->
-          <article class="product-card" data-category="vegetables" data-price="150">
-            <img class="product-card__image" src="images/seed13.jpg" alt="Баклажан Космос F1" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Баклажан Космос F1</a></h3>
-            <p class="product-card__description">Крупноплодный баклажан.</p>
-            <p class="product-card__price">Цена: 150 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Баклажан Космос F1»">Подробнее</a>
-          </article>
-          <!-- 14 -->
-          <article class="product-card" data-category="vegetables" data-price="200">
-            <img class="product-card__image" src="images/seed14.jpg" alt="Лук порей Победитель" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Лук порей Победитель</a></h3>
-            <p class="product-card__description">Высокоурожайный лук порей.</p>
-            <p class="product-card__price">Цена: 200 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Лук порей Победитель»">Подробнее</a>
-          </article>
-          <!-- 15 -->
-          <article class="product-card" data-category="vegetables" data-price="180">
-            <img class="product-card__image" src="images/seed15.jpg" alt="Баклажан Катана F1" loading="lazy">
-            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Баклажан Катана F1</a></h3>
-            <p class="product-card__description">Длинноплодный баклажан.</p>
-            <p class="product-card__price">Цена: 180 руб.</p>
-            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Баклажан Катана F1»">Подробнее</a>
-          </article>
+          <!-- Карточки генерируются в catalog.js -->
         </div>
+        
+        <!-- Блок пустого состояния -->
+        <p id="empty-state" style="display: none; text-align: center; padding: 40px; font-size: 1.2rem; color: var(--color-muted); background: var(--color-surface); border-radius: var(--radius-md);">
+          По вашему запросу ничего не найдено. Попробуйте изменить фильтры.
+        </p>
       </section>
     </div>
   </main>
@@ -222,5 +114,33 @@
   <a href="#top" class="button button--up" title="Наверх">
     <span aria-hidden="true">↑</span> Наверх
   </a>
+
+  <!-- Модальное окно -->
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <h2 id="order-dialog-title">Оформление заявки</h2>
+    <form class="order-form" id="order-form" action="#" method="post" novalidate>
+      <input type="hidden" id="selected-product" name="product">
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-name-cat">Имя</label>
+        <input class="order-form__input" id="order-name-cat" name="name" type="text" required>
+      </div>
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-email-cat">E-mail</label>
+        <input class="order-form__input" id="order-email-cat" name="email" type="email" required>
+      </div>
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-phone-cat">Телефон</label>
+        <input class="order-form__input" id="order-phone-cat" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" required>
+      </div>
+      <div class="order-form__field order-form__field--checkbox">
+        <label><input id="order-agreement-cat" name="agreement" type="checkbox" required> Я согласен на обработку данных</label>
+      </div>
+      <div class="order-form__actions">
+        <button class="button button--secondary" type="button" id="close-order-dialog">Закрыть</button>
+        <button class="button button--primary" type="submit">Отправить заявку</button>
+      </div>
+    </form>
+  </dialog>
+  <p class="success-message" id="success-message" role="status" tabindex="-1" hidden>Форма успешно отправлена!</p>
 </body>
 </html>

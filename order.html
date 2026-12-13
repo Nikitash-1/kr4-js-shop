@@ -7,88 +7,87 @@
   <title>Оформление заказа — SemenA.ru</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/validation.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
-
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">SemenA.ru</a>
-      
       <button class="burger" aria-label="Открыть меню" aria-expanded="false">
         <span class="burger__line"></span>
         <span class="burger__line"></span>
         <span class="burger__line"></span>
       </button>
-
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <!-- Активная страница Заказ -->
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="order.html" aria-current="page">Заказ</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main">
-    <section class="section">
-      <h1>Оформление заказа</h1>
-      <p>Заполните форму ниже, и мы свяжемся с вами для подтверждения заказа.</p>
+  <main id="main" style="background-color: #f9fafb; padding-top: 40px; padding-bottom: 60px; min-height: 80vh;">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки" style="width: min(100% - 32px, 800px); margin: 0 auto 20px;">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current" aria-current="page"> / Заказ</span>
+    </nav>
 
-      <form class="order-form" action="#" method="post">
+    <section class="order-section" style="width: min(100% - 32px, 800px); margin: 0 auto; background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); color: #222222;">
+      <h1 style="margin-top: 0; color: #222222;">Оформление заказа</h1>
+      <p style="color: #4b5563; margin-bottom: 25px;">Заполните форму ниже, и мы свяжемся с вами для подтверждения заказа.</p>
+
+      <form class="order-form" action="#" method="post" novalidate>
         <div class="order-form__field">
-          <label class="order-form__label" for="order-name-page">Имя</label>
-          <input class="order-form__input" id="order-name-page" name="name" type="text" required>
+          <label class="order-form__label" for="order-name-page" style="color: #222222;">Имя</label>
+          <input class="order-form__input" id="order-name-page" name="name" type="text" required placeholder="Ваше имя">
         </div>
-
         <div class="order-form__field">
-          <label class="order-form__label" for="order-email-page">E-mail</label>
-          <input class="order-form__input" id="order-email-page" name="email" type="email" required>
+          <label class="order-form__label" for="order-email-page" style="color: #222222;">E-mail</label>
+          <input class="order-form__input" id="order-email-page" name="email" type="email" required placeholder="mail@example.com">
         </div>
-
         <div class="order-form__field">
-          <label class="order-form__label" for="order-phone-page">Телефон</label>
+          <label class="order-form__label" for="order-phone-page" style="color: #222222;">Телефон</label>
           <input class="order-form__input" id="order-phone-page" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" required>
         </div>
-
         <div class="order-form__field">
-          <label class="order-form__label" for="order-topic-page">Тема заявки</label>
-          <select class="order-form__select" id="order-topic-page" name="topic" required>
+          <label class="order-form__label" for="order-topic-page" style="color: #222222;">Тема заявки</label>
+          <select class="order-form__select" id="order-topic-page" name="topic" required style="color: #222222;">
             <option value="">Выберите тему</option>
             <option value="product">Заказ товара</option>
             <option value="consultation">Консультация</option>
           </select>
         </div>
-
         <div class="order-form__field order-form__field--wide">
-          <label class="order-form__label" for="order-comment-page">Комментарий</label>
-          <textarea class="order-form__textarea" id="order-comment-page" name="comment" placeholder="Дополнительная информация по заказу"></textarea>
+          <label class="order-form__label" for="order-comment-page" style="color: #222222;">Комментарий</label>
+          <textarea class="order-form__textarea" id="order-comment-page" name="comment" placeholder="Дополнительная информация по заказу" style="color: #222222;"></textarea>
         </div>
-
         <div class="order-form__field order-form__field--checkbox">
-          <label>
+          <label style="color: #222222; display: flex; align-items: center; gap: 10px;">
             <input id="order-agreement-page" name="agreement" type="checkbox" required>
             Я согласен на обработку данных
           </label>
         </div>
-
         <div class="order-form__actions">
-          <button class="button button--primary" type="submit">Отправить заявку</button>
+          <button class="button button--primary" type="submit" style="width: 100%; font-size: 16px; padding: 12px;">Отправить заявку</button>
         </div>
       </form>
+      
+      <p class="success-message" id="success-message" role="status" tabindex="-1" hidden>Форма успешно отправлена!</p>
     </section>
   </main>
 
   <footer>
     <p>&copy; 2026 SemenA.ru. Все права защищены.</p>
+    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
-
-  <a href="#top" class="button button--up" title="Наверх">
-    <span aria-hidden="true">↑</span> Наверх
-  </a>
+  <a href="#top" class="button button--up" title="Наверх"><span aria-hidden="true">↑</span> Наверх</a>
 </body>
 </html>
